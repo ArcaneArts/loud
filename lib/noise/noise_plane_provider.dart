@@ -49,14 +49,14 @@ class NoisePlaneProvider extends NoisePlane {
   double valCoord1D(int seed, int x) {
     int n = seed;
     n ^= X_PRIME * x;
-    return ((n * n * n * 60493) / LONG_MAX_VALUE.toDouble());
+    return ((n * n * n * 60493) / LONG_MAX_VALUE);
   }
 
   double valCoord2D(int seed, int x, int y) {
     int n = seed;
     n ^= X_PRIME * x;
     n ^= Y_PRIME * y;
-    return ((n * n * n * 60493) / LONG_MAX_VALUE.toDouble());
+    return ((n * n * n * 60493) / LONG_MAX_VALUE);
   }
 
   double valCoord3D(int seed, int x, int y, int z) {
@@ -64,7 +64,7 @@ class NoisePlaneProvider extends NoisePlane {
     n ^= X_PRIME * x;
     n ^= Y_PRIME * y;
     n ^= Z_PRIME * z;
-    return ((n * n * n * 60493) / LONG_MAX_VALUE.toDouble());
+    return ((n * n * n * 60493) / LONG_MAX_VALUE);
   }
 
   double gradCoord1D(int seed, int x, double xd) {

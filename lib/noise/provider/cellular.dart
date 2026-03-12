@@ -15,7 +15,8 @@ class CellularProvider extends SeededProvider {
     int yr = round(y);
 
     double distance = 999999;
-    int xc = 0, yc = 0, zc = 0;
+    int xc = 0;
+    int yc = 0;
     for (int xi = xr - 1; xi <= xr + 1; xi++) {
       for (int yi = yr - 1; yi <= yr + 1; yi++) {
         D2 vec = CELL_2D[hash2D(seed, xi, yi) & 255];
@@ -36,7 +37,7 @@ class CellularProvider extends SeededProvider {
   }
 
   @override
-  double noise(double x, double y, double z) {
+  double noise3(double x, double y, double z) {
     int xr = round(x);
     int yr = round(y);
     int zr = round(z);

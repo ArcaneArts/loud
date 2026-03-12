@@ -37,7 +37,13 @@ class ProvidingArrayCache<T> implements ArrayCache<T> {
             coordinatePlane: coordinatePlane);
 
   @override
-  T get(int x, int y) => _ncache.get(x, y) ?? provider.provideCacheIndex(x, y);
+  T get(int x, int y) {
+    T? cached = _ncache.get(x, y);
+    if (cached != null) return cached;
+    T provided = provider.provideCacheIndex(x, y);
+    _ncache.set(x, y, provided);
+    return provided;
+  }
 
   @override
   void set(int x, int y, T v) => _ncache.set(x, y, v);
@@ -114,12 +120,11 @@ class ArrayCache<T> {
       : _storage = List.filled(width * height, initialValue);
 
   int getIndex(int x, int y) {
-    switch (coordinatePlane) {
-      case CacheCoordinatePlane.normal:
-        return ((y % height) * width) + (x % width);
-      case CacheCoordinatePlane.mirrored:
-        return (_zigZag(y, height) * width) + _zigZag(x, width);
+    if (coordinatePlane == CacheCoordinatePlane.normal) {
+      return ((y % height) * width) + (x % width);
     }
+
+    return (_zigZag(y, height) * width) + _zigZag(x, width);
   }
 
   void set(int x, int y, T v) => _storage[getIndex(x, y)] = v;

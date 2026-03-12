@@ -15,7 +15,7 @@ class CacheProvider extends NoisePlane {
     cache = DoubleArrayCacheProvider(
         width: width,
         height: height,
-        provider: this,
+        provider: generator,
         initialValue: initialValue,
         coordinatePlane: coordinatePlane);
     if (!lazy) {
@@ -34,11 +34,7 @@ class CacheProvider extends NoisePlane {
 
   @override
   double noise2(double x, double y) {
-    try {
-      return cache.get(x.toInt(), y.toInt());
-    } catch (e) {
-      return 0;
-    }
+    return cache.get(x.toInt(), y.toInt());
   }
 
   @override

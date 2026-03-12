@@ -39,7 +39,7 @@ const int HASH_M = 0x1000000000000;
 const double POINT_SPREAD = 0.3;
 const double CURL_DX = 0.0001;
 const int LONG_MIN_VALUE = 0x8000000000000000;
-const int LONG_MAX_VALUE = 0x7fffffffffffffff;
+const double LONG_MAX_VALUE = 9223372036854775807.0;
 const List<double> GRAD_1D = [-1, 0, 1];
 const List<D2> GRAD_2D = [
   D2(-1, -1),
